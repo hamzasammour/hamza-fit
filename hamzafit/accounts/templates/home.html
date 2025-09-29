@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<div class="text-center py-5">
+
+    <!-- العنوان الرئيسي -->
+    <h1 class="fw-bold text-primary mb-3">Welcome to <span class="text-dark">HamzaFit</span> 🏋️‍♂️</h1>
+    <p class="lead text-secondary mb-4">
+        Your personal fitness companion — set your goals, follow dynamic plans, and track your progress.
+    </p>
+
+    <!-- الأزرار -->
+    <div class="mt-4">
+        {% if user_id %}
+            <!-- المستخدم مسجل دخول -->
+            <a href="{% url 'fit_app:profile' %}" class="btn btn-success btn-lg me-2">
+                <i class="bi bi-person-circle"></i> Go to Profile
+            </a>
+            <a href="{% url 'fit_app:plans_list' %}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-list-task"></i> View Plans
+            </a>
+        {% else %}
+            <!-- الزائر -->
+            <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg me-2">
+                <i class="bi bi-person-plus"></i> Get Started
+            </a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- قسم إضافي للتعريف -->
+<div class="row mt-5 g-4">
+    <div class="col-md-4 text-center">
+        <div class="card shadow-sm h-100 p-3 border-0">
+            <h5 class="text-primary">🎯 Set Your Goals</h5>
+            <p class="text-muted">Define your fitness journey with personalized goals tailored to you.</p>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card shadow-sm h-100 p-3 border-0">
+            <h5 class="text-success">📋 Dynamic Plans</h5>
+            <p class="text-muted">Follow adaptive workout and nutrition plans that fit your lifestyle.</p>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card shadow-sm h-100 p-3 border-0">
+            <h5 class="text-warning">⭐ Track Progress</h5>
+            <p class="text-muted">Stay motivated by tracking your achievements and ratings.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

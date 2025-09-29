@@ -1,0 +1,333 @@
+:root {
+  /* -----------------------
+     Palette
+     ----------------------- */
+  --bs-primary: #005a8d; /* Deep Blue */
+  --bs-primary-rgb: 0, 90, 141;
+
+  --bs-success: #1aa37a; /* Teal/Sea Green */
+  --bs-success-rgb: 26, 163, 122;
+
+  --bs-info: #ff7a30; /* Warm Orange (Accent) */
+  --bs-info-rgb: 255, 122, 48;
+
+  --bs-dark: #212529; /* Soft Black for text */
+  --bs-dark-rgb: 33, 37, 41;
+
+  --bs-light: #f8f9fa; /* Soft Light Background */
+  --bs-light-rgb: 248, 249, 250;
+
+  /* semantic mapping (Updated to reflect new palette roles) */
+  --color-blue: var(--bs-primary);
+  --color-green: var(--bs-success);
+  --color-orange: var(--bs-info);
+  --color-dark: var(--bs-dark);
+
+  /* body */
+  --bs-body-bg: var(--bs-light);
+  --bs-body-color: var(--bs-dark);
+
+  /* links */
+  --bs-link-color: var(--bs-info); /* Use Orange for links */
+  --bs-link-hover-color: #e66c2a; /* Slightly darker orange */
+
+  /* focus shadow accent */
+  --focus-accent-rgb: var(--bs-primary-rgb); /* Use primary color for focus */
+}
+
+/* -----------------------
+   Buttons (solid)
+   ----------------------- */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: rgba(var(--bs-primary-rgb), 0.9);
+  --bs-btn-hover-border-color: rgba(var(--bs-primary-rgb), 0.9);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: rgba(var(--bs-primary-rgb), 0.85);
+  --bs-btn-active-border-color: rgba(var(--bs-primary-rgb), 0.85);
+  --bs-btn-disabled-color: rgba(255, 255, 255, 0.7);
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+/* use success (Teal) and info (Orange) */
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-success);
+  --bs-btn-border-color: var(--bs-success);
+  --bs-btn-hover-bg: rgba(var(--bs-success-rgb), 0.9);
+  --bs-btn-active-bg: rgba(var(--bs-success-rgb), 0.85);
+}
+.btn-info {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-info);
+  --bs-btn-border-color: var(--bs-info);
+  --bs-btn-hover-bg: rgba(var(--bs-info-rgb), 0.9);
+  --bs-btn-active-bg: rgba(var(--bs-info-rgb), 0.85);
+}
+.btn-danger {
+  /* Keeping Danger as Dark/Black for contrast, or you can pick a real red/danger color if needed */
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-dark);
+  --bs-btn-border-color: var(--bs-dark);
+  --bs-btn-hover-bg: rgba(var(--bs-dark-rgb), 0.9);
+  --bs-btn-active-bg: rgba(var(--bs-dark-rgb), 0.85);
+}
+
+/* -----------------------
+   Buttons (outline)
+   ----------------------- */
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: rgba(var(--bs-primary-rgb), 0.9);
+}
+.btn-outline-success {
+  --bs-btn-color: var(--bs-success);
+  --bs-btn-border-color: var(--bs-success);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-success);
+}
+.btn-outline-info {
+  --bs-btn-color: var(--bs-info);
+  --bs-btn-border-color: var(--bs-info);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-info);
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--bs-dark);
+  --bs-btn-border-color: var(--bs-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-dark);
+}
+
+.alert-primary {
+  --bs-alert-bg: var(--bs-primary);
+  --bs-alert-color: #fff; /* White text on dark blue background */
+  --bs-alert-border-color: rgba(var(--bs-primary-rgb), 0.8);
+}
+.alert-success {
+  --bs-alert-bg: var(--bs-success);
+  --bs-alert-color: #fff; /* White text on teal background */
+  --bs-alert-border-color: rgba(var(--bs-success-rgb), 0.8);
+}
+.alert-info {
+  --bs-alert-bg: var(--bs-info);
+  --bs-alert-color: #fff; /* White text on orange background */
+  --bs-alert-border-color: rgba(var(--bs-info-rgb), 0.8);
+}
+.alert-danger {
+  --bs-alert-bg: var(--bs-dark);
+  --bs-alert-color: #fff; /* White text on dark background */
+  --bs-alert-border-color: rgba(var(--bs-dark-rgb), 0.8);
+}
+
+.navbar,
+.navbar-light,
+.navbar-dark {
+  background-color: var(--bs-body-bg);
+  border-bottom: 1px solid rgba(var(--bs-dark-rgb), 0.08); /* Using dark color for subtle line */
+}
+.navbar .navbar-brand,
+.navbar-nav .nav-link {
+  color: var(--bs-dark);
+}
+.navbar .nav-link:hover {
+  color: var(--bs-link-hover-color);
+}
+
+.form-control {
+  background: #fff;
+  border-color: rgba(
+    var(--bs-primary-rgb),
+    0.15
+  ); /* Subtle border with Primary color */
+}
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(var(--focus-accent-rgb), 0.18);
+  border-color: rgba(var(--bs-primary-rgb), 0.6);
+}
+.form-select:focus {
+  box-shadow: 0 0 0 0.25rem rgba(var(--focus-accent-rgb), 0.18);
+  border-color: rgba(var(--bs-primary-rgb), 0.6);
+}
+
+/* placeholder */
+::placeholder {
+  color: rgba(var(--bs-dark-rgb), 0.45);
+}
+
+/* -----------------------
+   Tables
+   ----------------------- */
+.table thead {
+  background: rgba(var(--bs-primary-rgb), 0.08);
+  color: var(--bs-dark);
+} /* Use Primary color for table header subtle background */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(var(--bs-primary-rgb), 0.03);
+}
+
+/* -----------------------
+   Progress
+   ----------------------- */
+.progress-bar {
+  background-color: var(--bs-success);
+} /* Use Success color for progress bar */
+
+/* -----------------------
+   Pagination / Breadcrumb / Tabs active
+   ----------------------- */
+.page-item.active .page-link {
+  background-color: var(--bs-primary); /* Use Primary color for active items */
+  border-color: var(--bs-primary);
+}
+.breadcrumb .breadcrumb-item.active {
+  color: var(--bs-dark);
+}
+
+/* -----------------------
+   Modal
+   ----------------------- */
+.modal-content {
+  background: var(--bs-light);
+  color: var(--bs-dark);
+}
+.modal-header {
+  border-bottom: 1px solid rgba(var(--bs-dark-rgb), 0.1);
+}
+.modal-footer {
+  border-top: 1px solid rgba(var(--bs-dark-rgb), 0.1);
+}
+
+/* -----------------------
+   Links, headings, small tweaks
+   ----------------------- */
+a {
+  color: var(--bs-link-color);
+}
+a:hover {
+  color: var(--bs-link-hover-color);
+  
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--bs-dark);
+}
+.small,
+small {
+  color: rgba(var(--bs-dark-rgb), 0.7);
+}
+
+/* ensure outline buttons and other components use updated variables */
+.btn,
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-danger {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* نصوص عامة */
+body,
+.body-text {
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+}
+
+/* عناوين */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--bs-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* نصوص ثانوية ومعلقات */
+.text-muted,
+.muted,
+.small,
+small {
+  color: rgba(var(--bs-dark-rgb), 0.65);
+}
+
+/* نصوص رئيسية وإبراز */
+.text-primary {
+  color: var(--bs-primary) !important;
+}
+.text-success {
+  color: var(--bs-success) !important;
+}
+.text-info     {
+  color: var(--bs-info) !important;
+}
+.text-danger   {
+  color: var(--bs-dark) !important;
+} /* Using Dark as a stand-in for danger, you might want to introduce a red color here */
+.text-warning {
+  color: var(--bs-info) !important;
+} /* Re-using Info/Orange as warning */
+.text-dark     {
+  color: var(--bs-dark) !important;
+}
+.text-light   {
+  color: var(--bs-light) !important;
+}
+
+/* روابط ونصوص قابلة للنقر */
+a,
+.link {
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  color: var(--bs-link-hover-color);
+}
+
+/* lead paragraph */
+.lead {
+  color: rgba(var(--bs-dark-rgb), 0.9);
+  font-size: 1.125rem;
+  font-weight: 300;
+}
+
+/* inline code and pre */
+code,
+kbd,
+pre,
+samp {
+  color: var(--bs-dark);
+  background-color: rgba(
+    var(--bs-primary-rgb),
+    0.04
+  ); /* Using Primary color for code background */
+  border-radius: 4px;
+}
+
+/* helper: inverted text on dark backgrounds */
+.text-on-dark {
+  color: #fff !important;
+}
+
+/* ensure alerts and badges text contrast */
+.alert,
+.badge {
+  color: var(--bs-body-color);
+}

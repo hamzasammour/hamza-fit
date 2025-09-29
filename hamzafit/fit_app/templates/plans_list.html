@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Plans{% endblock %}
+
+{% block content %}
+
+<h2>Recommended Plans</h2>
+<div class="row">
+  {% if plans %}
+  {% for plan in plans %}
+  <div class="col-md-4">
+    <div class="card mb-3 h-100 shadow-sm border-success">
+      <div class="card-body">
+        <h5 class="card-title">{{ plan.title }}</h5>
+        <p class="card-text">{{ plan.description|truncatewords:20 }}</p>
+
+        {% if plan.exercises.count > 0 %}
+        <p class="text-muted small">Includes {{ plan.exercises.count }} exercises</p>
+        {% else %}
+        <p class="text-warning small">No exercises added yet</p>
+        {% endif %}
+
+        <a href="{% url 'fit_app:plan_detail' plan.id %}" class="btn btn-info btn-sm">View</a>
+        <a href="{% url 'fit_app:choose_plan' plan.id %}" class="btn btn-success btn-sm">Choose</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-warning">No recommended plans found for your profile.</div>
+  </div>
+  {% endif %}
+</div>
+
+
+<hr>
+
+
+<h2>General Plans</h2>
+<div class="row">
+  {% if general_plans %}
+  {% for plan in general_plans %}
+  <div class="col-md-4">
+    <div class="card mb-3 h-100 shadow-sm border-primary">
+      <div class="card-body">
+        <h5 class="card-title">{{ plan.title }}</h5>
+        <p class="card-text">{{ plan.description|truncatewords:20 }}</p>
+
+        {% if plan.exercises.count > 0 %}
+        <p class="text-muted small">Includes {{ plan.exercises.count }} exercises</p>
+        {% else %}
+        <p class="text-warning small">No exercises added yet</p>
+        {% endif %}
+
+        <a href="{% url 'fit_app:plan_detail' plan.id %}" class="btn btn-info btn-sm">View</a>
+        <a href="{% url 'fit_app:choose_plan' plan.id %}" class="btn btn-success btn-sm">Choose</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">No general plans available at the moment.</div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

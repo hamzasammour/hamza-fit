@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Plan Detail{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="card-body">
+    <h2 class="card-title">{{ plan.title }}</h2>
+    <p class="card-text">{{ plan.description }}</p>
+
+    <ul class="list-inline text-muted small">
+      <li class="list-inline-item"><strong>Goal:</strong> {{ plan.target_goal.name }}</li>
+      <li class="list-inline-item"><strong>Age:</strong> {{ plan.min_age }} - {{ plan.max_age }}</li>
+      <li class="list-inline-item"><strong>Gender:</strong> {{ plan.gender_specific }}</li>
+      {% if plan.activity_level %}
+      <li class="list-inline-item"><strong>Activity:</strong> {{ plan.activity_level }}</li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Exercises ({{ plan.exercises.count }})</h5>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for ex in plan.exercises.all %}
+        <li class="list-group-item">
+          <strong>{{ ex.name }}</strong>
+          <span class="badge bg-info text-dark">{{ ex.difficulty }}</span><br>
+          <small class="text-muted">{{ ex.muscle_group }}</small><br>
+          <em>{{ ex.description }}</em><br>
+          {% if ex.media_url %}
+          <a href="{{ ex.media_url }}" target="_blank" class="btn btn-sm btn-outline-secondary mt-1">
+            ▶ Watch Demo
+          </a>
+          {% endif %}
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">No exercises added to this plan yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {% if plan.nutrition_notes %}
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Nutrition Notes</h5>
+      </div>
+      <div class="card-body">
+        <p class="card-text">{{ plan.nutrition_notes }}</p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="mt-3">
+  <a href="{% url 'fit_app:choose_plan' plan.id %}" class="btn btn-success me-2">
+    <i class="bi bi-check-circle"></i> Choose this Plan
+  </a>
+  <a href="{% url 'fit_app:rate_plan' plan.id %}" class="btn btn-warning">
+    <i class="bi bi-star-fill"></i> Rate this Plan
+  </a>
+</div>
+
+{% endblock %}

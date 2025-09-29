@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Rate Plan{% endblock %}
+{% block content %}
+<h2>Rate: {{ plan.title }}</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>Stars (1-5)</label>
+    <input type="number" name="stars" min="1" max="5" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label>Comment</label>
+    <textarea name="comment" class="form-control"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit Rating</button>
+</form>
+{% endblock %}
